@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/nav_home">
+
+    <fragment
+        android:id="@+id/nav_home"
+        android:name="com.example.ecommerceapp.ui.home.HomeFragment"
+        android:label="Home" >
+        <action
+            android:id="@+id/action_home_to_details"
+            app:destination="@id/productDetailsFragment">
+            <!-- Define an argument -->
+            <argument
+                android:name="productId"
+                app:argType="string" />
+            <argument
+                android:name="productName"
+                app:argType="string" />
+            <argument
+                android:name="productPrice"
+                app:argType="string" />
+            <argument
+                android:name="productDescription"
+                app:argType="string" />
+            <argument
+                android:name="productImageUrl"
+                app:argType="string" />
+        </action>
+    </fragment>
+
+
+    <fragment
+        android:id="@+id/productDetailsFragment"
+        android:name="com.example.ecommerceapp.ui.product.ProductDetailFragment"
+        tools:layout="@layout/fragment_product_details"
+        android:label="Product details"
+        >
+        <argument
+            android:name="productId"
+            app:argType="string" />
+        <argument
+            android:name="productName"
+            app:argType="string" />
+        <argument
+            android:name="productPrice"
+            app:argType="string" />
+        <argument
+            android:name="productDescription"
+            app:argType="string" />
+        <argument
+            android:name="productImageUrl"
+            app:argType="string" />
+<!--        <argument-->
+<!--            android:name="quantity"-->
+<!--            app:argType="int" />-->
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_cart"
+        android:name="com.example.ecommerceapp.ui.cart.CartFragment"
+        android:label="Cart" />
+
+    <fragment
+        android:id="@+id/nav_orders"
+        android:name="com.example.ecommerceapp.ui.order.OrdersFragment"
+        android:label="Orders" />
+
+    <fragment
+        android:id="@+id/nav_profile"
+        android:name="com.example.ecommerceapp.ui.profile.ProfileFragment"
+        android:label="Profile" />
+
+</navigation>

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "372380145149",
+    "project_id": "ecommerceapp-445fe",
+    "storage_bucket": "ecommerceapp-445fe.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:372380145149:android:a04c36126b3ddf413bb594",
+        "android_client_info": {
+          "package_name": "com.example.ecommerceapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC-7YTEAF-xYI5dAhaOKoGvsKtdcgg27lE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
