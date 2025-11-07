@@ -1,9 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools">
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.example.ecommerceapp">
 
-    <!-- Internet permission required for Firebase -->
+    <!-- Location and internet permissions -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+
+
+    <!-- Optional: For Android 13+ notifications -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
         android:allowBackup="true"
@@ -13,6 +23,12 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.ECommerceApp"
         tools:node="merge">
+
+        <!-- Foreground Location Service -->
+        <service
+            android:name=".YourLocationService"
+            android:exported="false"
+            android:foregroundServiceType="location" />
 
         <!-- Splash Activity -->
         <activity
@@ -37,19 +53,22 @@
             android:theme="@style/Theme.ECommerceApp.NoActionBar"
             android:exported="true" />
 
+        <!-- Sign Up Activity -->
         <activity
             android:name=".auth.SignUpActivity"
             android:theme="@style/Theme.ECommerceApp.NoActionBar"
             android:exported="true" />
 
-        <!-- Firebase Messaging Service -->
-<!--        <service-->
-<!--            android:name="com.google.firebase.messaging.FirebaseMessagingService"-->
-<!--            android:exported="true">-->
-<!--            <intent-filter>-->
-<!--                <action android:name="com.google.firebase.MESSAGING_EVENT" />-->
-<!--            </intent-filter>-->
-<!--        </service>-->
+        <!-- Firebase Messaging Service (optional, uncomment if using FCM) -->
+        <!--
+        <service
+            android:name="com.google.firebase.messaging.FirebaseMessagingService"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+        -->
 
     </application>
 </manifest>
